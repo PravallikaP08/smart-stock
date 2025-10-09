@@ -40,13 +40,17 @@ export default function StockChart({
 
   const chartData = useMemo(() => {
     if (!data) return []
-    const sorted = [...data].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
-    return sorted
-      .filter((d) => typeof d.close === "number" && d.close !== null)
-      .map((d) => ({
-        date: new Date(d.date),
-        close: d.close as number,
-      }))
+    const normalized = data
+      .map((d) => {
+        const ts = new Date(d.date).getTime()
+        const close = typeof d.close === "number" ? d.close : d.close == null ? Number.NaN : Number(d.close)
+        return { ts, close }
+      })
+      .filter((d) => Number.isFinite(d.ts) && Number.isFinite(d.close))
+      .sort((a, b) => a.ts - b.ts)
+
+    // console.log("[v0] StockChart normalized points:", normalized.length, normalized.slice(0, 3))
+    return normalized
   }, [data])
 
   if (isLoading) {
@@ -71,16 +75,28 @@ export default function StockChart({
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={chartData} margin={{ top: 8, right: 16, left: 8, bottom: 8 }}>
           <CartesianGrid strokeDasharray="3 3" />
+          {/* Use numeric timestamp for time scale */}
           <XAxis
-            dataKey="date"
-            tickFormatter={(d: Date) => new Date(d).toLocaleDateString(undefined, { month: "short", day: "2-digit" })}
+            dataKey="ts"
             type="number"
-            domain={["auto", "auto"]}
             scale="time"
+            domain={["auto", "auto"]}
+            tickFormatter={(value: number) =>
+              new Date(value).toLocaleDateString(undefined, { month: "short", day: "2-digit" })
+            }
           />
           <YAxis yAxisId="left" tickFormatter={(v) => `${v}`} width={56} />
           <ChartTooltip content={<ChartTooltipContent />} />
-          <Line type="monotone" dataKey="close" yAxisId="left" stroke="var(--color-close)" dot={false} name="Close" />
+          <Line
+            type="monotone"
+            dataKey="close"
+            yAxisId="left"
+            stroke="var(--color-close)"
+            strokeWidth={2}
+            dot={false}
+            name="Close"
+            isAnimationActive={false}
+          />
         </LineChart>
       </ResponsiveContainer>
     </ChartContainer>
