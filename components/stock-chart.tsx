@@ -49,7 +49,6 @@ export default function StockChart({
       .filter((d) => Number.isFinite(d.ts) && Number.isFinite(d.close))
       .sort((a, b) => a.ts - b.ts)
 
-    // console.log("[v0] StockChart normalized points:", normalized.length, normalized.slice(0, 3))
     return normalized
   }, [data])
 
@@ -91,7 +90,7 @@ export default function StockChart({
             type="monotone"
             dataKey="close"
             yAxisId="left"
-            stroke="var(--color-close)"
+            stroke="#000000"
             strokeWidth={2}
             dot={false}
             name="Close"

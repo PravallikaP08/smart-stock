@@ -2,7 +2,7 @@ import os
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-DATABASE_URL="sqlite:///D:/Pravallika/AlgotradeBackend/configs/stock_signals.db"
+DATABASE_URL= r"sqlite:///D:\algo-nextjs\algo-trade\configs\stock_signals.db"
 
 
 # SQLite engine (synchronous)

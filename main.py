@@ -13,6 +13,7 @@ from stratergy import moving_average_strategy, backtesting, livedata
 import yfinance as yf
 
 # ---------- SQLite Engine ----------
+
 engine = create_engine("sqlite:///stock_signals.db", echo=False)
 SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
 
@@ -36,7 +37,7 @@ class Item(BaseModel):
 # ---------- Endpoints ----------
 @app.get("/")
 def read_root():
-    return {"message": "Hello FastAPI with SQLite!"}
+    return {"message": "Hello FastAPI"}
 
 @app.post("/items/")
 def create_item(item: Item):
