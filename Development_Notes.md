@@ -172,11 +172,13 @@ SQLite performance bottlenecks emerged with high-frequency data insertions durin
 - Consider learning curve: Balance innovation with team productivity.
 - Plan for scalability: Design with future growth in mind.
 
+
 ### Team Dynamics (for future projects)
 - Communication is key: Regular stand-ups and code reviews prevent issues.
 - Knowledge sharing: Document decisions and rationale.
 - Continuous learning: Encourage exploration of new technologies.
 - Quality over speed: Rushed code leads to technical debt.
+
 
 ### Personal Growth
 - Embrace challenges: Difficult problems lead to the most learning.
