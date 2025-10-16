@@ -50,6 +50,7 @@ export async function GET(_req: Request, { params }: { params: { symbol: string 
   const timeout = setTimeout(() => controller.abort(), 8000)
 
   try {
+    
     // Attempt backend first
     const res = await fetch(upstream, {
       headers: { Accept: "application/json" },
